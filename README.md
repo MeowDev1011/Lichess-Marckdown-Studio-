@@ -9,7 +9,7 @@ A visual editor and converter for [Lichess](https://lichess.org) team biographie
 
 - **Visual editor** with bold, italic, H2–H6 headings, lists, and quotes.
 - **Startup tutorial** — an animated SVG walkthrough shown on first visit per device, with a "don't show again" checkbox (reopen it anytime from the help button in the header).
-- **Big Emoji Engine** — one button scans your biography and decorates it with fitting emojis automatically, then bolds the team name. It works in all 5 interface languages (150+ concepts, plurals included) and runs 100% locally in your browser.
+- **Magic Function** — one button applies **every markdown element available** to your biography (H2/H3 headings, bold, italic, bold+italic, bullet lists, numbered lists, tables, links, images, inline code, code blocks and dividers) and decorates it with fitting emojis automatically. Any markdown you already added is preserved untouched. It works in all 5 interface languages (150+ concepts, plurals included) and runs 100% locally in your browser.
 - **Automatic emoji conversion** to HTML entities on export.
 - **Live preview area** — paste markdown + entities and see the rendered result exactly as Lichess would display it, powered by [marked](https://github.com/markedjs/marked), a real markdown engine downloaded from the web, with a built-in local fallback renderer.
 - **Emoji ↔ HTML entity converter** for quick one-off conversions.
@@ -25,7 +25,7 @@ A visual editor and converter for [Lichess](https://lichess.org) team biographie
 
 1. Open the page.
 2. Enter the **team name** (required, 3–30 characters).
-3. Write the **biography** in the editor — or press **Big Emoji Engine** to decorate it with emojis automatically.
+3. Write the **biography** in the editor — or press **Magic Function** to format it with markdown and decorate it with emojis automatically.
 4. Press **Export markdown** to see the result with emojis already converted.
 5. Press **Download .md** to save the file, or **Copy** to copy it.
 
@@ -57,7 +57,7 @@ The interface ships in:
 - 🇩🇪 Deutsch
 - 🇵🇹 Português
 
-The language is detected from `navigator.language` on load. You can override it with the selector in the header. The tutorial, the Big Emoji Engine and every message are translated in all five languages.
+The language is detected from `navigator.language` on load. You can override it with the selector in the header. The tutorial, the Magic Function and every message are translated in all five languages.
 
 ---
 
@@ -79,14 +79,30 @@ The editor reads each character with `codePointAt(0)`, gets the number, and wrap
 
 ---
 
-## 🎯 The Big Emoji Engine
+## 🎯 The Magic Function (markdown + emojis)
 
-A big multilingual emoji engine built into the page — no internet connection needed:
+One button, all the markdown. The Magic Function applies **every markdown element Lichess supports** with fixed, deterministic rules that run 100% locally in your browser — no internet connection needed:
 
-- Scans the words of your biography (English, Spanish, French, German and Portuguese keywords, accents and plurals included).
-- Places a fitting emoji right after each matched word, once per word, skipping links, code and words already decorated.
-- Bolds the first appearance of your team name.
-- Respects the 2000-character Lichess limit, so the export is always valid.
+| Bio content | Markdown applied |
+|---|---|
+| First short line of the bio | `##` heading (H2) |
+| Other short standalone lines | `###` heading (H3) |
+| Team name in the text | `**bold**` |
+| Label lines like `Rules:` | `**bold**` label |
+| Two or more `Key: value` lines in a row | Markdown **table** |
+| Lines with `-`, `*`, `•`, `·` markers | Bullet list |
+| Lines starting `1.`, `1)` | Numbered list |
+| `(parenthetical remarks)` | `*italic*` |
+| A quoted line `"like this"` | `***bold + italic***` |
+| Chess moves like `1. e4 e5` | `` `inline code` `` |
+| A paragraph made only of moves | Fenced code block |
+| Plain URLs | `[link](url)` — or an image if it ends in `.png`, `.jpg`… |
+| Right after the main title | `---` divider |
+| Matched words | A fitting emoji, once per word |
+
+- Keywords work in English, Spanish, French, German and Portuguese (150+ concepts, accents and plurals included).
+- The markdown **you** already wrote or applied with the toolbar is never removed — the Magic Function only adds.
+- It respects the 2000-character Lichess limit on every single insertion, so the export is always valid.
 
 ---
 
@@ -124,7 +140,7 @@ Lichess-Marckdown-Studio/
 ├── i18n-de.js              # Deutsch
 ├── i18n-pt.js              # Português
 ├── app.js                  # Editor, toolbar, export and converter
-├── engine.js               # Startup tutorial + Big Emoji Engine
+├── engine.js               # Startup tutorial + Magic Function
 ├── logo.png                # Logo for the light theme
 ├── logo_black_blue.png     # Logo for dark and blue themes
 └── README.md               # This file
