@@ -1,5 +1,0 @@
-# Lichess Markdown Studio
-
-A visual editor and converter for [Lichess](https://lichess.org) team biographies. Write your bio like in any text editor, insert emojis with your keyboard, and on export they are automatically converted to the HTML entities that Lichess understands (`&#128512;`).
-
-PLACEHOLDER - DO NOT USE
