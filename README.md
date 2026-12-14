@@ -8,8 +8,10 @@ A visual editor and converter for [Lichess](https://lichess.org) team biographie
 ## ✨ Features
 
 - **Visual editor** with bold, italic, H2–H6 headings, lists, and quotes.
+- **Startup tutorial** — an animated SVG walkthrough shown on first visit per device, with a "don't show again" checkbox (reopen it anytime from the help button in the header).
+- **Big Emoji Engine** — one button scans your biography and decorates it with fitting emojis automatically, then bolds the team name. It works in all 5 interface languages (150+ concepts, plurals included) and runs 100% locally in your browser.
 - **Automatic emoji conversion** to HTML entities on export.
-- **Live preview area** — paste markdown + entities and see the rendered result exactly as Lichess would display it.
+- **Live preview area** — paste markdown + entities and see the rendered result exactly as Lichess would display it, powered by [marked](https://github.com/markedjs/marked), a real markdown engine downloaded from the web, with a built-in local fallback renderer.
 - **Emoji ↔ HTML entity converter** for quick one-off conversions.
 - **Download the result** as `team_bio_your_team_name.md`.
 - **5 languages**: English, Español, Français, Deutsch, Português.
@@ -23,7 +25,7 @@ A visual editor and converter for [Lichess](https://lichess.org) team biographie
 
 1. Open the page.
 2. Enter the **team name** (required, 3–30 characters).
-3. Write the **biography** in the editor.
+3. Write the **biography** in the editor — or press **Big Emoji Engine** to decorate it with emojis automatically.
 4. Press **Export markdown** to see the result with emojis already converted.
 5. Press **Download .md** to save the file, or **Copy** to copy it.
 
@@ -55,7 +57,7 @@ The interface ships in:
 - 🇩🇪 Deutsch
 - 🇵🇹 Português
 
-The language is detected from `navigator.language` on load. You can override it with the selector in the header.
+The language is detected from `navigator.language` on load. You can override it with the selector in the header. The tutorial, the Big Emoji Engine and every message are translated in all five languages.
 
 ---
 
@@ -74,6 +76,17 @@ Lichess uses these **HTML entities** internally because they survive encoding ch
 The editor reads each character with `codePointAt(0)`, gets the number, and wraps it with `&#` and `;`. That's it.
 
 **Note:** it works with any emoji in the Unicode standard, today or in the future, with no lists or updates required.
+
+---
+
+## 🎯 The Big Emoji Engine
+
+A big multilingual emoji engine built into the page — no internet connection needed:
+
+- Scans the words of your biography (English, Spanish, French, German and Portuguese keywords, accents and plurals included).
+- Places a fitting emoji right after each matched word, once per word, skipping links, code and words already decorated.
+- Bolds the first appearance of your team name.
+- Respects the 2000-character Lichess limit, so the export is always valid.
 
 ---
 
@@ -102,8 +115,16 @@ The editor reads each character with `codePointAt(0)`, gets the number, and wrap
 ```
 
 Lichess-Marckdown-Studio/
-├── index.html              # Main editor
-├── 404.html                # Copy of index.html for GitHub Pages
+├── index.html              # Main editor (HTML + animated SVG tutorial)
+├── 404.html                # GitHub Pages 404 → redirects to the editor
+├── style.css               # Themes and layout (light / dark / blue)
+├── i18n-en.js              # English strings
+├── i18n-es.js              # Español
+├── i18n-fr.js              # Français
+├── i18n-de.js              # Deutsch
+├── i18n-pt.js              # Português
+├── app.js                  # Editor, toolbar, export and converter
+├── engine.js               # Startup tutorial + Big Emoji Engine
 ├── logo.png                # Logo for the light theme
 ├── logo_black_blue.png     # Logo for dark and blue themes
 └── README.md               # This file
@@ -115,10 +136,10 @@ Lichess-Marckdown-Studio/
 ## 🛠️ Tech
 
 - **HTML5** + **CSS3** + **vanilla JavaScript**.
-- **No dependencies**, no frameworks, no build step.
-- Single self-contained HTML file.
+- **marked v15** for the live preview — a real markdown engine that exists on the web, downloaded from the jsDelivr CDN in the browser.
+- A local fallback renderer ships with the app, so the preview keeps working even without internet access.
 - CSS variables for the three themes.
-- Inline SVG icons (sprite in `<defs>`).
+- Inline SVG icons (sprite in `<defs>`) and animated SVG for the tutorial.
 
 ---
 
